@@ -1,47 +1,175 @@
-/* 3. Thẻ nội dung (body): họ phông chữ và kích thước phông chữ */
+/* CSS dùng chung cho ba trang của website thư viện */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
 body {
+  margin: 0;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
-  margin: 0;
-  padding: 0;
+  line-height: 1.6;
+  color: #24312d;
+  background-color: #f5f7f2;
 }
 
-/* 4. Thẻ tiêu đề (header): màu nền */
-header {
-  background-color: #d9edf7;
-  padding: 20px;
-}
-
-/* 5. Thẻ nav: màu nền */
-nav {
-  background-color: #e8e8e8;
-  padding: 10px 0;
-}
-
-/* 6. Thẻ chính (main): màu nền và kích thước phông chữ */
-main {
-  background-color: #fffde7;
-  font-size: 18px;
-  padding: 20px;
-}
-
-/* 7. Thẻ chân trang (footer): màu nền */
-footer {
-  background-color: #d9edf7;
-  padding: 15px;
+.site-header {
+  padding: 2.2rem 1rem;
   text-align: center;
+  color: #ffffff;
+  background-color: #245747;
 }
 
-/* 8. Thẻ li: thuộc tính hiển thị và chiều rộng */
-li {
+.site-header h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: 1px; }
+.site-header p { margin: 0.5rem 0 0; }
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.8rem;
+  background-color: #ffffff;
+  box-shadow: 0 3px 10px rgba(25, 55, 40, 0.12);
+}
+
+.site-nav a {
   display: inline-block;
-  width: 200px;
-  text-align: center;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0.5rem;
+  color: #245747;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
-/* 9. Thẻ h1: căn chỉnh văn bản, họ phông chữ và màu sắc */
-h1 {
-  text-align: center;
-  font-family: Georgia, "Times New Roman", serif;
-  color: #1a237e;
+.site-nav a:hover, .site-nav a:focus-visible {
+  color: #ffffff;
+  background-color: #397c63;
+  transform: translateY(-2px);
+}
+
+.site-nav a.active { color: #ffffff; background-color: #245747; }
+
+.skip-link {
+  position: absolute;
+  top: -5rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border: 3px solid #f0bd4a;
+  border-radius: 0.4rem;
+  color: #17251f;
+  background-color: #ffffff;
+  font-weight: bold;
+}
+
+.skip-link:focus { top: 1rem; }
+
+.page-content { width: min(1100px, 92%); margin: 2rem auto; }
+h2 { color: #245747; line-height: 1.25; }
+
+.intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 2rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background-color: #ffffff;
+  box-shadow: 0 5px 18px rgba(25, 55, 40, 0.08);
+}
+
+.intro img {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  padding: 0.35rem;
+  border: 3px solid #d7e4da;
+  border-radius: 0.8rem;
+  object-fit: cover;
+}
+
+.cta-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.45rem;
+  color: #ffffff;
+  background-color: #245747;
+  font-weight: bold;
+  text-decoration: none;
+}
+.cta-link:hover { background-color: #397c63; }
+
+.feature-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+.feature-card {
+  flex: 1 1 220px;
+  padding: 1.25rem;
+  border-top: 5px solid #c99b42;
+  border-radius: 0.7rem;
+  background-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(25, 55, 40, 0.07);
+}
+
+.flex-gallery { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 1.25rem; margin: 1.5rem 0; }
+.service-card {
+  flex: 1 1 250px;
+  max-width: 350px;
+  padding: 0.8rem;
+  border: 2px solid #d7e4da;
+  border-radius: 0.9rem;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(25, 55, 40, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.service-card:hover { transform: translateY(-5px); box-shadow: 0 9px 22px rgba(25, 55, 40, 0.17); }
+.service-card img {
+  display: block;
+  width: 100%;
+  height: 205px;
+  padding: 0.3rem;
+  border: 3px solid #d7e4da;
+  border-radius: 0.7rem;
+  object-fit: cover;
+}
+.service-card:nth-child(even) img { border-radius: 2rem 0.5rem 2rem 0.5rem; }
+
+.note { margin-top: 2rem; padding: 1.25rem 1.5rem; border-left: 5px solid #c99b42; border-radius: 0.5rem; background-color: #edf4ed; }
+
+.grid-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+figure {
+  min-width: 0;
+  margin: 0;
+  padding: 0.75rem;
+  border: 2px solid #d7e4da;
+  border-radius: 0.9rem;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(25, 55, 40, 0.08);
+  transition: transform 0.25s ease;
+}
+figure:hover { transform: scale(1.03); }
+.grid-gallery img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  padding: 0.3rem;
+  border: 3px solid #d7e4da;
+  border-radius: 0.7rem;
+  object-fit: cover;
+}
+.grid-gallery figure:nth-child(3n + 2) { background-color: #f1f5e9; }
+figcaption { padding: 0.65rem 0.2rem 0.15rem; color: #24312d; font-weight: bold; text-align: center; }
+
+.site-footer { padding: 1.25rem; color: #ffffff; background-color: #183d32; text-align: center; }
+.site-footer p { margin: 0; }
+a:focus-visible { outline: 3px solid #c58b1c; outline-offset: 3px; }
+
+@media (max-width: 750px) {
+  .intro { grid-template-columns: 1fr; }
+  .grid-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .site-nav { flex-direction: column; align-items: stretch; }
+  .site-nav a { text-align: center; }
+  .grid-gallery { grid-template-columns: 1fr; }
 }
