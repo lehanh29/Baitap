@@ -3,36 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thư viện Tri Thức | Trang chủ</title>
+  <title>Bài tập JavaScript - Mouse Events</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
-  <header class="site-header">
-    <h1>THƯ VIỆN TRI THỨC</h1>
-    <p>Không gian đọc sách, học tập và khám phá</p>
-  </header>
-  <nav class="site-nav" aria-label="Điều hướng chính">
-    <a class="active" href="index.html" aria-current="page">Trang chủ</a>
-    <a href="flex.html">Dịch vụ</a>
-    <a href="grid.html">Góc sách</a>
-  </nav>
-  <main id="main-content" class="page-content">
-    <section class="intro">
-      <div>
-        <h2>Chào mừng bạn đến với Thư viện Tri Thức</h2>
-        <p>Thư viện là nơi kết nối bạn đọc với kho tàng tri thức phong phú. Tại đây, bạn có thể tìm thấy những cuốn sách truyền cảm hứng, tài liệu học tập và không gian yên tĩnh để tập trung.</p>
-        <p>Hãy dành một chút thời gian mỗi ngày để đọc, học hỏi và phát triển bản thân.</p>
-        <a class="cta-link" href="grid.html">Khám phá góc sách</a>
-      </div>
-      <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=85" alt="Không gian thư viện với nhiều kệ sách">
-    </section>
-    <section class="feature-row">
-      <article class="feature-card"><h2>Tri thức</h2><p>Tiếp cận nguồn sách đa dạng thuộc nhiều lĩnh vực khác nhau.</p></article>
-      <article class="feature-card"><h2>Khám phá</h2><p>Mở rộng góc nhìn qua những câu chuyện và kiến thức mới.</p></article>
-      <article class="feature-card"><h2>Kết nối</h2><p>Chia sẻ niềm yêu thích đọc sách và học tập cùng cộng đồng.</p></article>
+  <main class="container">
+    <h1>Thử di chuột qua các hình ảnh</h1>
+    <p class="intro">Di chuột lên một hình ảnh bên dưới để xem nội dung. Đưa chuột ra ngoài để khôi phục.</p>
+
+    <div id="image" class="preview" role="status" aria-live="polite">
+      Di chuột qua một hình ảnh bên dưới để hiển thị ở đây.
+    </div>
+
+    <section class="gallery" aria-label="Bộ sưu tập hình ảnh">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900"
+           alt="Phong cảnh núi non hùng vĩ dưới bầu trời xanh"
+           onmouseover="update(this)" onmouseleave="undo()"
+           onfocus="update(this)" onblur="undo()" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900"
+           alt="Hồ nước yên bình phản chiếu những ngọn núi"
+           onmouseover="update(this)" onmouseleave="undo()"
+           onfocus="update(this)" onblur="undo()" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900"
+           alt="Con đường nhỏ xuyên qua khu rừng xanh"
+           onmouseover="update(this)" onmouseleave="undo()"
+           onfocus="update(this)" onblur="undo()" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900"
+           alt="Thung lũng xanh và dãy núi phía xa"
+           onmouseover="update(this)" onmouseleave="undo()"
+           onfocus="update(this)" onblur="undo()" tabindex="0">
     </section>
   </main>
-  <footer class="site-footer"><p>Thư viện Tri Thức | Đọc mỗi ngày, hiểu biết thêm mỗi ngày</p></footer>
+  <script src="script.js"></script>
 </body>
 </html>

@@ -1,22 +1,15 @@
-# CSS Week 1 Homework — starter stylesheet
+BÀI TẬP JAVASCRIPT - MOUSE EVENTS
 
-This folder contains `style.css`, the single shared stylesheet for the three supplied HTML pages.
+Cách chạy:
+1. Giải nén file ZIP.
+2. Mở index.html bằng trình duyệt.
+3. Di chuột lên từng ảnh để xem nội dung và hình nền thay đổi.
+4. Đưa chuột ra ngoài ảnh để khôi phục trạng thái ban đầu.
+5. Nhấn F12 > Console để xem các thông báo console.log.
 
-## Add the stylesheet to each HTML page
+Các tệp:
+- index.html: cấu trúc trang và các sự kiện.
+- style.css: giao diện.
+- script.js: hai hàm update() và undo().
 
-Inside the `<head>` element of EACH of the three HTML files, add:
-
-```html
-<link rel="stylesheet" href="style.css">
-```
-
-Keep `style.css` in the same folder as the three HTML files. If your HTML files are in a different folder, adjust the relative path accordingly.
-
-## Before submitting
-
-1. Confirm the three pages all load this same stylesheet.
-2. Run each page through https://wave.webaim.org/ and review contrast errors.
-3. Check HTML with https://validator.w3.org/ and CSS with https://jigsaw.w3.org/css-validator/.
-4. Publish the site and submit its public URL.
-
-Note: the original GitHub repository could not be downloaded in this session, so this package does not include or modify the repository's original HTML files. The CSS is a ready-to-use starting stylesheet; contrast and layout must be checked against the actual page content.
+Lưu ý: Ảnh được tải từ Unsplash nên cần kết nối Internet.
